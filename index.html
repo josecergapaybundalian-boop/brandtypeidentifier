@@ -1,0 +1,138 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Car Brand Detector</title>
+
+<style>
+body{
+    margin:0;
+    background:#111;
+    color:white;
+    font-family:Arial;
+    text-align:center;
+}
+
+h1{
+    background:#007bff;
+    padding:15px;
+    margin:0;
+}
+
+video{
+    width:95%;
+    max-width:500px;
+    margin-top:20px;
+    border-radius:15px;
+    border:3px solid #00ffcc;
+}
+
+canvas{
+    display:none;
+}
+
+button{
+    padding:15px 30px;
+    font-size:18px;
+    margin:15px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+#captureBtn{
+    background:#00cc66;
+    color:white;
+}
+
+#result{
+    font-size:28px;
+    margin-top:20px;
+    color:#00ffcc;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🚗 Car Brand Detector</h1>
+
+<video id="video" autoplay playsinline></video>
+<br>
+
+<button id="captureBtn">Detect Brand</button>
+
+<div id="result">
+Point camera to a car logo
+</div>
+
+<canvas id="canvas"></canvas>
+
+<script>
+
+const video = document.getElementById("video");
+const canvas = document.getElementById("canvas");
+const result = document.getElementById("result");
+
+async function startCamera() {
+    const stream = await navigator.mediaDevices.getUserMedia({
+        video:{
+            facingMode:"environment"
+        }
+    });
+
+    video.srcObject = stream;
+}
+
+startCamera();
+
+function speak(text){
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.rate = 1;
+    speech.pitch = 1;
+    speech.volume = 1;
+    speechSynthesis.speak(speech);
+}
+
+document.getElementById("captureBtn").addEventListener("click",()=>{
+
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(video,0,0);
+
+    /*
+    Replace this section with TensorFlow.js
+    car-logo model prediction.
+    */
+
+    const brands = [
+        "Toyota",
+        "Honda",
+        "BMW",
+        "Mercedes-Benz",
+        "Audi",
+        "Ford",
+        "Nissan",
+        "Hyundai",
+        "Kia",
+        "Chevrolet"
+    ];
+
+    const detected =
+        brands[Math.floor(Math.random()*brands.length)];
+
+    result.innerHTML =
+        "Detected Brand: " + detected;
+
+    speak(detected);
+
+});
+
+</script>
+
+</body>
+</html>
